@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub | Online Restaurant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🍔 FoodieHub</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-buttons">
+        <button onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+        <button onclick="openAdmin()">Admin</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tagline">FRESH FOOD • FAST DELIVERY</span>
+        <h1>Delicious Food<br><span>Delivered To You!</span></h1>
+        <p>Order your favourite food online. Fresh, tasty and delivered with love.</p>
+        <a href="#menu" class="main-btn">Order Now →</a>
+    </div>
+</section>
+
+<section id="menu">
+    <div class="section-title">
+        <h2>Our Popular Menu</h2>
+        <p>Choose your favourite food</p>
+    </div>
+
+    <div class="menu-tools">
+        <input type="search" id="search" placeholder="Search food...">
+        <select id="category">
+            <option value="All">All Foods</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Drinks">Drinks</option>
+        </select>
+    </div>
+
+    <div class="food-container" id="foodList"></div>
+</section>
+
+<section class="about" id="about">
+    <h2>About FoodieHub</h2>
+    <p>We serve delicious, fresh and quality food.
+       Order online and enjoy your favourite meals.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 Phone: 01817747830</p>
+    <p>📍 Bangladesh</p>
+    <p>📧 Email: food@foodiehub.com</p>
+</section>
+
+<footer>
+    <h2>🍔 FoodieHub</h2>
+    <p>Fresh Food, Happy Life!</p>
+    <p>© 2026 FoodieHub Restaurant</p>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay">
+    <div class="panel">
+        <button class="close" onclick="closeCart()">×</button>
+        <h2>🛒 Your Cart</h2>
+        <div id="cartItems"></div>
+        <h3>Total: ৳<span id="total">0</span></h3>
+
+        <form id="orderForm">
+            <input id="customerName" placeholder="Your Name" required>
+            <input id="customerPhone" placeholder="Phone Number" required>
+            <textarea id="customerAddress" placeholder="Delivery Address" required></textarea>
+            <button type="submit" class="main-btn">Order via WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<!-- ADMIN -->
+<div class="overlay" id="adminOverlay">
+    <div class="panel admin-panel">
+        <button class="close" onclick="closeAdmin()">×</button>
+        <h2>Admin Dashboard</h2>
+
+        <div class="stats">
+            <div>Total Orders <h3 id="orderCount">0</h3></div>
+            <div>Total Sales <h3 id="sales">৳0</h3></div>
+        </div>
+
+        <h3>Customer Orders</h3>
+        <div id="adminOrders"></div>
+
+        <hr>
+        <h3>Customer Messages</h3>
+        <div id="adminMessages"></div>
+        <form id="replyForm">
+            <input id="replyText" placeholder="Write your reply..." required>
+            <button class="main-btn" type="submit">Send Reply</button>
+        </form>
+        <p id="replyHint">Select a customer message to reply.</p>
+    </div>
+</div>
+
+<!-- CHAT -->
+<div class="chat-widget">
+    <button class="chat-button" onclick="toggleChat()">💬 Chat with us</button>
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <b>FoodieHub Support</b>
+            <button onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <p class="bot-message">Hello! Welcome to FoodieHub. How can we help you?</p>
+        </div>
+        <form id="chatForm">
+            <input id="chatInput" placeholder="Write a message..." required>
+            <button type="submit">➤</button>
+        </form>
+    </div>
+</div>
+
+<script src="js.script"></script>
+</body>
+</html>
